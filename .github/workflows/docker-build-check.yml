@@ -5,13 +5,10 @@ on:
     branches:
       - main
     paths:
-      - "Dockerfile.llm"
-      - "requirements.txt"
+      - "Dockerfile.opencode"
       - "docker-compose.yml"
-      - "app.py"
-      - "setup.sh"
-      - "utils/ollama_client.py"
-      - "tests/**"
+      - "opencode.json"
+      - "Makefile"
       - "README.md"
       - ".github/workflows/docker-build-check.yml"
 
@@ -37,24 +34,26 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Test Ollama API client
-        run: |
-          python -m pip install --upgrade pip requests
-          python -m unittest discover -s tests -v
-
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
 
-      - name: Build Docker image
+      - name: Prepare dummy .gitconfig for build
+        run: |
+          # Dockerfile.opencode は .gitconfig を COPY するが、
+          # .gitconfig は gitignore 対象でリポジトリにない。
+          # ローカルでは make launch が ~/.gitconfig をコピーしてから
+          # ビルドするが、CI ではチェックアウト直後には存在しないため、
+          # ビルド確認用に最小限のものを用意する。
+          printf '[user]\n\tname = ci\n\temail = ci@example.com\n' > .gitconfig
+
+      - name: Build opencode Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: ./Dockerfile.llm
+          file: ./Dockerfile.opencode
           push: false
           load: false
-          tags: llm-chat-playbook:test
+          tags: llm-chat-playbook-opencode:test
+
+      - name: Validate docker-compose config
+        run: docker compose config --quiet
