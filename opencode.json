@@ -20,7 +20,16 @@
             "context": 32768,
             "output": 8192
           },
-          "tools": true
+          "tools": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "gemma4:e4b": {
           "name": "Gemma4 4B",
@@ -28,7 +37,16 @@
             "context": 32768,
             "output": 8192
           },
-          "tools": true
+          "tools": true,
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
         },
         "qwen3:1.7b": {
           "name": "Qwen3 1.7B",
