@@ -1,4 +1,4 @@
-# LLM Chat Playbook: Local LLM Verification on Your Own PC
+# Local LLM Verification Playbook
 
 本リポジトリは、手元のPCでローカルLLMを試すためのサンプルコードを集めたリポジトリです。
 
@@ -41,13 +41,12 @@ make all
 
 停止は `make down` で行えます。
 
-## Ollamaの設定
-
-`.env` の `OLLAMA_INIT_MODELS` に、起動時に取得したいOllamaモデル名を空白区切りで指定します。初期値は `gemma4:e2b` と `gemma4:e4b` です。
-
 ## 使用するモデルについて
 
-別のモデルを扱いたいときは、[Ollama Library](https://ollama.com/library) から選択してください。すべてのモデルが日本語に対応しているわけではありません。
+`.env` の `OLLAMA_INIT_MODELS` に、起動時に取得したいOllamaモデル名を空白区切りで指定します。
+初期値は `gemma4:e2b` と `gemma4:e4b` です。
+別のモデルを扱いたいときは、[Ollama Library](https://ollama.com/library) から選択してください。
+すべてのモデルが日本語に対応しているわけではありません。
 
 ## 謝辞
 
