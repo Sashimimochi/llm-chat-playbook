@@ -1,4 +1,4 @@
-# Local LLM Verification Playbook
+# Local LLM Playbook
 
 本リポジトリは、手元のPCでローカルLLMを試すためのサンプルコードを集めたリポジトリです。
 
