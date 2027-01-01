@@ -4,13 +4,13 @@
 
 ## 書籍版のコード
 
-お持ちの書籍に合わせて、対応するリリースタグのサンプルコードを使ってください。
-書籍公開時点のコードは専用タグで固定し、公開済みタグの付け替えは行いません。
+手元の本に合うタグのサンプルコードを使ってください。
+書籍公開時点のコードは専用タグで固定し、公開済みタグの付け替えはしません。
 
-- 『貧弱環境でもここまでやれるLocalLLM』（技術書典16）をお読みの方は、[`v1.0.0`](https://github.com/Sashimimochi/llm-chat-playbook/releases/tag/v1.0.0)を使ってください。
-- 『貧弱環境でもここまでやれるLocalLLM2026』（技術書典21）をお読みの方は、[`v2.0.0`](https://github.com/Sashimimochi/llm-chat-playbook/releases/tag/v2.0.0)を使ってください。
+- 『貧弱環境でもここまでやれるLocalLLM』（技術書典16）を読んでいる方は[`v1.0.0`](https://github.com/Sashimimochi/llm-chat-playbook/releases/tag/v1.0.0)を使ってください。
+- 『貧弱環境でもここまでやれるLocalLLM2026』（技術書典21）を読んでいる方は[`v2.0.0`](https://github.com/Sashimimochi/llm-chat-playbook/releases/tag/v2.0.0)を使ってください。
 
-取得は次のコマンドで行えます。
+次のコマンドで取得できます。
 
 ```bash
 git clone --branch v1.0.0 https://github.com/Sashimimochi/llm-chat-playbook.git
